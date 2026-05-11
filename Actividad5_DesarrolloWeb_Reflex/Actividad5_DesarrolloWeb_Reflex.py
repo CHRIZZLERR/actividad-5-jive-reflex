@@ -1,8 +1,7 @@
 import reflex as rx
 
 
-REFERENCE_URL = "https://www.letsjive.io/?ref=landingfolio"
-LANDINGFOLIO_URL = "https://www.landingfolio.com/inspiration/post/jive"
+FONT_STACK = "'Arial Rounded MT Bold', 'Inter', 'Arial', sans-serif"
 
 
 def squiggle(
@@ -78,15 +77,22 @@ def squiggle(
     )
 
 
+def jive_logo(size: str = "34px") -> rx.Component:
+    return rx.text(
+        "jive",
+        font_size=size,
+        font_weight="900",
+        font_family=FONT_STACK,
+        color="#111111",
+        letter_spacing="-3px",
+        font_style="italic",
+    )
+
+
 def navbar() -> rx.Component:
     return rx.box(
-        rx.text(
-            "jive",
-            font_size="34px",
-            font_weight="900",
-            color="#111111",
-            letter_spacing="-3px",
-            font_style="italic",
+        rx.box(
+            jive_logo(),
             position="absolute",
             left="50%",
             top="50%",
@@ -103,11 +109,11 @@ def navbar() -> rx.Component:
                     padding="10px 24px",
                     font_size="14px",
                     font_weight="700",
+                    font_family=FONT_STACK,
                     cursor="pointer",
                     _hover={"background": "#F8F8F8"},
                 ),
-                href=REFERENCE_URL,
-                is_external=True,
+                href="/login",
             ),
             rx.link(
                 rx.button(
@@ -118,11 +124,11 @@ def navbar() -> rx.Component:
                     padding="10px 24px",
                     font_size="14px",
                     font_weight="800",
+                    font_family=FONT_STACK,
                     cursor="pointer",
                     _hover={"background": "#333333"},
                 ),
-                href=REFERENCE_URL,
-                is_external=True,
+                href="/login",
             ),
             spacing="3",
             position="absolute",
@@ -196,6 +202,7 @@ def qr_phone() -> rx.Component:
                     "jive",
                     font_size="18px",
                     font_weight="900",
+                    font_family=FONT_STACK,
                     color="#111",
                     font_style="italic",
                 ),
@@ -204,6 +211,7 @@ def qr_phone() -> rx.Component:
                     "letsjive.io",
                     font_size="13px",
                     font_weight="700",
+                    font_family=FONT_STACK,
                     color="#111",
                 ),
                 width="100%",
@@ -277,11 +285,18 @@ def message_phone() -> rx.Component:
                     "New Message",
                     font_size="24px",
                     font_weight="900",
+                    font_family=FONT_STACK,
                     color="#111",
+                    letter_spacing="-1px",
                 ),
                 rx.spacer(),
                 rx.box(
-                    rx.text("↑", color="white", font_size="16px", font_weight="900"),
+                    rx.text(
+                        "↑",
+                        color="white",
+                        font_size="16px",
+                        font_weight="900",
+                    ),
                     width="28px",
                     height="28px",
                     background="#149CE3",
@@ -370,24 +385,25 @@ def hero() -> rx.Component:
         rx.vstack(
             rx.heading(
                 "Don’t make\nconnecting\nawkward",
-                font_size=["48px", "64px", "76px"],
-                line_height="0.95",
+                font_size=["50px", "68px", "82px"],
+                line_height="0.88",
                 text_align="center",
                 font_weight="900",
+                font_family=FONT_STACK,
                 color="#111111",
                 white_space="pre-line",
-                max_width="620px",
-                letter_spacing="-3px",
+                max_width="680px",
+                letter_spacing="-5px",
             ),
             rx.text(
                 "No more fumbling for business cards or searching for lost contacts after an event. "
                 "Jive makes it easy to exchange info and keep the conversation going straight from your inbox.",
-                font_size="17px",
+                font_size="18px",
                 color="#666666",
                 text_align="center",
-                max_width="620px",
-                line_height="1.55",
-                margin_top="8px",
+                max_width="650px",
+                line_height="1.5",
+                margin_top="18px",
             ),
             rx.link(
                 rx.button(
@@ -395,20 +411,20 @@ def hero() -> rx.Component:
                     background="#111111",
                     color="white",
                     border_radius="999px",
-                    padding="18px 44px",
-                    font_size="16px",
+                    padding="18px 48px",
+                    font_size="17px",
                     font_weight="900",
+                    font_family=FONT_STACK,
                     cursor="pointer",
-                    margin_top="20px",
+                    margin_top="28px",
                     _hover={"background": "#333333"},
                 ),
-                href=REFERENCE_URL,
-                is_external=True,
+                href="/login",
             ),
             phones_section(),
             spacing="4",
             align="center",
-            padding_top="75px",
+            padding_top="70px",
             padding_x="20px",
             position="relative",
             z_index="2",
@@ -422,7 +438,13 @@ def hero() -> rx.Component:
 
 def step_icon(number: str, color: str) -> rx.Component:
     return rx.box(
-        rx.text(number, color="white", font_weight="900", font_size="22px"),
+        rx.text(
+            number,
+            color="white",
+            font_weight="900",
+            font_size="22px",
+            font_family=FONT_STACK,
+        ),
         width="46px",
         height="38px",
         background=color,
@@ -442,8 +464,10 @@ def step_card(number: str, title: str, description: str, color: str) -> rx.Compo
             title,
             font_size="21px",
             font_weight="900",
+            font_family=FONT_STACK,
             color="#111",
             text_align="center",
+            letter_spacing="-1px",
         ),
         rx.text(
             description,
@@ -467,9 +491,10 @@ def how_it_works() -> rx.Component:
                 "Here’s how it works",
                 font_size="34px",
                 font_weight="900",
+                font_family=FONT_STACK,
                 color="#111",
                 text_align="center",
-                letter_spacing="-1px",
+                letter_spacing="-2px",
             ),
             rx.text(
                 "More jiving, less shocking.",
@@ -511,12 +536,12 @@ def how_it_works() -> rx.Component:
                     padding="18px 44px",
                     font_size="16px",
                     font_weight="900",
+                    font_family=FONT_STACK,
                     cursor="pointer",
                     margin_top="48px",
                     _hover={"background": "#333333"},
                 ),
-                href=REFERENCE_URL,
-                is_external=True,
+                href="/login",
             ),
             spacing="3",
             align="center",
@@ -536,14 +561,7 @@ def footer() -> rx.Component:
     return rx.box(
         squiggle("#00BFA6", bottom="-120px", right="-55px", rotate="-16deg", scale="1.02"),
         rx.vstack(
-            rx.text(
-                "jive",
-                font_size="38px",
-                font_weight="900",
-                color="#111",
-                letter_spacing="-3px",
-                font_style="italic",
-            ),
+            jive_logo("38px"),
             rx.text(
                 "Get connected and start jiving.",
                 font_size="15px",
@@ -551,34 +569,10 @@ def footer() -> rx.Component:
                 text_align="center",
             ),
             rx.hstack(
-                rx.link(
-                    "About",
-                    href=REFERENCE_URL,
-                    is_external=True,
-                    color="#111",
-                    text_decoration="none",
-                ),
-                rx.link(
-                    "Privacy",
-                    href=REFERENCE_URL,
-                    is_external=True,
-                    color="#111",
-                    text_decoration="none",
-                ),
-                rx.link(
-                    "Terms",
-                    href=REFERENCE_URL,
-                    is_external=True,
-                    color="#111",
-                    text_decoration="none",
-                ),
-                rx.link(
-                    "Contact",
-                    href=REFERENCE_URL,
-                    is_external=True,
-                    color="#111",
-                    text_decoration="none",
-                ),
+                rx.link("About", href="/login", color="#111", text_decoration="none", font_size="14px"),
+                rx.link("Privacy", href="/login", color="#111", text_decoration="none", font_size="14px"),
+                rx.link("Terms", href="/login", color="#111", text_decoration="none", font_size="14px"),
+                rx.link("Contact", href="/login", color="#111", text_decoration="none", font_size="14px"),
                 spacing="6",
                 margin_top="22px",
             ),
@@ -601,6 +595,121 @@ def footer() -> rx.Component:
     )
 
 
+def login_page() -> rx.Component:
+    return rx.box(
+        squiggle("#73D3E3", top="-20px", left="-80px", rotate="-25deg", scale="0.75"),
+        squiggle("#FFC857", top="40px", left="190px", rotate="-25deg", scale="0.90"),
+        squiggle("#FF7A5C", top="30px", right="80px", rotate="10deg", scale="0.95"),
+        squiggle("#00BFA6", top="300px", left="80px", rotate="10deg", scale="0.85"),
+        squiggle("#0B9BD3", top="260px", right="230px", rotate="-10deg", scale="0.80"),
+        squiggle("#FFC857", top="270px", right="-120px", rotate="15deg", scale="0.70"),
+        squiggle("#F7BFC2", bottom="-50px", left="-120px", rotate="10deg", scale="0.70"),
+        squiggle("#8375FF", bottom="-80px", left="130px", rotate="-10deg", scale="0.75"),
+        squiggle("#73D3E3", bottom="-80px", right="100px", rotate="-15deg", scale="0.75"),
+        rx.vstack(
+            rx.link(
+                jive_logo("46px"),
+                href="/",
+                text_decoration="none",
+            ),
+            rx.heading(
+                "Welcome back",
+                font_size="28px",
+                font_weight="900",
+                font_family=FONT_STACK,
+                color="#111",
+                margin_top="35px",
+            ),
+            rx.vstack(
+                rx.text(
+                    "Work email address",
+                    font_size="15px",
+                    font_weight="800",
+                    color="#111",
+                    width="100%",
+                ),
+                rx.input(
+                    placeholder="Work email address",
+                    type="email",
+                    width="100%",
+                    height="56px",
+                    border="1px solid #DADDE2",
+                    border_radius="8px",
+                    font_size="16px",
+                    padding_x="18px",
+                    background="white",
+                ),
+                rx.button(
+                    "Sign in",
+                    width="100%",
+                    height="56px",
+                    background="#111111",
+                    color="white",
+                    border_radius="999px",
+                    font_size="18px",
+                    font_weight="900",
+                    font_family=FONT_STACK,
+                    cursor="pointer",
+                    margin_top="16px",
+                    _hover={"background": "#333333"},
+                ),
+                rx.button(
+                    rx.hstack(
+                        rx.text("G", color="#4285F4", font_weight="900", font_size="22px"),
+                        rx.text("acceder con GOOGLE", color="#333", font_size="15px"),
+                        justify="center",
+                        align="center",
+                        spacing="3",
+                    ),
+                    width="100%",
+                    height="44px",
+                    background="white",
+                    color="#111",
+                    border="1px solid #DADDE2",
+                    border_radius="4px",
+                    cursor="pointer",
+                    margin_top="10px",
+                ),
+                rx.hstack(
+                    rx.text("New here?", color="#6B7280", font_size="15px"),
+                    rx.link(
+                        "Sign up",
+                        href="/",
+                        color="#111",
+                        font_weight="900",
+                        text_decoration="none",
+                    ),
+                    justify="center",
+                    width="100%",
+                    margin_top="18px",
+                ),
+                spacing="3",
+                width="100%",
+                max_width="460px",
+                margin_top="28px",
+            ),
+            rx.text(
+                "©2026 Jive",
+                font_size="15px",
+                color="#111",
+                margin_top="35px",
+            ),
+            align="center",
+            justify="center",
+            min_height="100vh",
+            width="100%",
+            position="relative",
+            z_index="2",
+            padding_x="20px",
+        ),
+        position="relative",
+        overflow="hidden",
+        min_height="100vh",
+        background="white",
+        font_family=FONT_STACK,
+    )
+
+
 def index() -> rx.Component:
     return rx.box(
         navbar(),
@@ -609,9 +718,10 @@ def index() -> rx.Component:
         footer(),
         background="white",
         color="#111",
-        font_family="Inter, Arial, sans-serif",
+        font_family=FONT_STACK,
     )
 
 
 app = rx.App()
-app.add_page(index, title="Jive Landing Page")
+app.add_page(index, route="/", title="Jive Landing Page")
+app.add_page(login_page, route="/login", title="Jive Login")
