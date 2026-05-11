@@ -5,38 +5,92 @@ REFERENCE_URL = "https://www.letsjive.io/?ref=landingfolio"
 LANDINGFOLIO_URL = "https://www.landingfolio.com/inspiration/post/jive"
 
 
-def blob(
+def squiggle(
     color: str,
     top: str = "auto",
     left: str = "auto",
     right: str = "auto",
     bottom: str = "auto",
     rotate: str = "0deg",
+    scale: str = "1",
 ) -> rx.Component:
     return rx.box(
+        rx.box(
+            width="95px",
+            height="210px",
+            background=color,
+            border_radius="60px",
+            transform="rotate(28deg)",
+            position="absolute",
+            left="30px",
+            top="-10px",
+        ),
+        rx.box(
+            width="95px",
+            height="210px",
+            background="white",
+            border_radius="60px",
+            transform="rotate(28deg)",
+            position="absolute",
+            left="72px",
+            top="16px",
+        ),
+        rx.box(
+            width="95px",
+            height="210px",
+            background=color,
+            border_radius="60px",
+            transform="rotate(28deg)",
+            position="absolute",
+            left="112px",
+            top="-22px",
+        ),
+        rx.box(
+            width="95px",
+            height="210px",
+            background="white",
+            border_radius="60px",
+            transform="rotate(28deg)",
+            position="absolute",
+            left="154px",
+            top="8px",
+        ),
+        rx.box(
+            width="95px",
+            height="210px",
+            background=color,
+            border_radius="60px",
+            transform="rotate(28deg)",
+            position="absolute",
+            left="194px",
+            top="-18px",
+        ),
         position="absolute",
         top=top,
         left=left,
         right=right,
         bottom=bottom,
-        width=["120px", "170px", "230px"],
-        height=["75px", "105px", "135px"],
-        background=color,
-        border_radius="48% 52% 60% 40%",
-        transform=f"rotate({rotate})",
+        width="310px",
+        height="210px",
+        transform=f"rotate({rotate}) scale({scale})",
         z_index="0",
-        opacity="0.95",
+        overflow="hidden",
     )
 
 
 def navbar() -> rx.Component:
-    return rx.hstack(
+    return rx.box(
         rx.text(
             "jive",
-            font_size="32px",
+            font_size="34px",
             font_weight="900",
             color="#111111",
-            letter_spacing="-2px",
+            letter_spacing="-3px",
+            font_style="italic",
+            position="absolute",
+            left="50%",
+            top="50%",
+            transform="translate(-50%, -50%)",
         ),
         rx.hstack(
             rx.link(
@@ -47,8 +101,10 @@ def navbar() -> rx.Component:
                     border="1px solid #E5E7EB",
                     border_radius="999px",
                     padding="10px 24px",
-                    font_weight="600",
+                    font_size="14px",
+                    font_weight="700",
                     cursor="pointer",
+                    _hover={"background": "#F8F8F8"},
                 ),
                 href=REFERENCE_URL,
                 is_external=True,
@@ -60,136 +116,233 @@ def navbar() -> rx.Component:
                     color="white",
                     border_radius="999px",
                     padding="10px 24px",
-                    font_weight="700",
+                    font_size="14px",
+                    font_weight="800",
                     cursor="pointer",
+                    _hover={"background": "#333333"},
                 ),
                 href=REFERENCE_URL,
                 is_external=True,
             ),
             spacing="3",
+            position="absolute",
+            right="32px",
+            top="50%",
+            transform="translateY(-50%)",
         ),
         width="100%",
         max_width="1180px",
+        height="76px",
         margin="0 auto",
-        padding="22px 32px",
-        justify="between",
-        align="center",
         position="relative",
-        z_index="2",
+        z_index="5",
     )
 
 
-def fake_qr() -> rx.Component:
+def qr_pattern() -> rx.Component:
+    pattern = [
+        1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0,
+        1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 1, 1,
+        1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 0, 1,
+        0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0,
+        1, 0, 0, 1, 1, 1, 0, 1, 0, 0, 1, 1,
+        0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 0, 1,
+        1, 0, 1, 1, 0, 1, 1, 0, 0, 1, 1, 0,
+        1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 1,
+        0, 1, 1, 1, 0, 1, 0, 0, 1, 1, 1, 0,
+        1, 0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1,
+        1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0,
+        0, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1,
+    ]
+
     return rx.box(
-        rx.text(
-            "jive",
-            font_size="18px",
-            font_weight="900",
-            color="#111111",
-            background="white",
-            padding="6px 12px",
-            border_radius="8px",
+        rx.grid(
+            *[
+                rx.box(
+                    width="12px",
+                    height="12px",
+                    background="#111111" if value == 1 else "white",
+                )
+                for value in pattern
+            ],
+            columns="12",
+            spacing="1",
         ),
-        width="210px",
-        height="210px",
-        background="repeating-linear-gradient(45deg, #111 0px, #111 7px, #fff 7px, #fff 14px)",
-        border="12px solid white",
-        border_radius="18px",
-        display="flex",
-        align_items="center",
-        justify_content="center",
-        box_shadow="0 10px 25px rgba(0,0,0,0.20)",
+        rx.box(
+            width="58px",
+            height="58px",
+            background="linear-gradient(135deg, #FF7A5C, #8375FF)",
+            border="4px solid white",
+            border_radius="50%",
+            position="absolute",
+            top="50%",
+            left="50%",
+            transform="translate(-50%, -50%)",
+        ),
+        position="relative",
+        background="white",
+        padding="16px",
+        border_radius="14px",
+        box_shadow="0 8px 20px rgba(0,0,0,0.18)",
     )
 
 
 def qr_phone() -> rx.Component:
     return rx.box(
         rx.vstack(
-            fake_qr(),
-            rx.text(
-                "letsjive.io",
-                font_size="14px",
-                font_weight="700",
-                color="#111",
+            qr_pattern(),
+            rx.hstack(
+                rx.text(
+                    "jive",
+                    font_size="18px",
+                    font_weight="900",
+                    color="#111",
+                    font_style="italic",
+                ),
+                rx.spacer(),
+                rx.text(
+                    "letsjive.io",
+                    font_size="13px",
+                    font_weight="700",
+                    color="#111",
+                ),
+                width="100%",
+                padding_x="28px",
             ),
             spacing="4",
             align="center",
+            width="100%",
         ),
-        width=["270px", "310px"],
-        height=["470px", "540px"],
-        background="linear-gradient(135deg, #F8C8FF, #FF7A5C, #8375FF)",
-        border="14px solid #1E293B",
+        width=["285px", "330px"],
+        height=["500px", "570px"],
+        background=(
+            "radial-gradient(circle at 20% 20%, #FF7A5C 0 12%, transparent 13%), "
+            "radial-gradient(circle at 78% 18%, #8375FF 0 12%, transparent 13%), "
+            "radial-gradient(circle at 35% 70%, #8375FF 0 14%, transparent 15%), "
+            "radial-gradient(circle at 75% 80%, #FF7A5C 0 15%, transparent 16%), "
+            "#F4C8FF"
+        ),
+        border="14px solid #1D2733",
         border_radius="42px",
         display="flex",
         align_items="center",
         justify_content="center",
         transform="rotate(-8deg)",
-        box_shadow="0 20px 35px rgba(0,0,0,0.23)",
+        box_shadow="0 24px 35px rgba(0,0,0,0.25)",
+        position="relative",
+        z_index="2",
     )
 
 
 def keyboard() -> rx.Component:
-    return rx.grid(
-        *[
-            rx.box(
-                width="28px",
-                height="20px",
-                background="#E5E7EB",
-                border_radius="4px",
-            )
-            for _ in range(24)
-        ],
-        columns="8",
-        spacing="2",
-        margin_top="18px",
+    return rx.vstack(
+        rx.grid(
+            *[
+                rx.box(
+                    width="27px",
+                    height="19px",
+                    background="#E6E9EE",
+                    border_radius="4px",
+                )
+                for _ in range(24)
+            ],
+            columns="8",
+            spacing="2",
+            margin_top="14px",
+        ),
+        rx.box(
+            width="180px",
+            height="26px",
+            background="#D7DCE3",
+            border_radius="5px",
+            margin_top="2px",
+        ),
+        align="center",
+        width="100%",
     )
 
 
 def message_phone() -> rx.Component:
     return rx.box(
         rx.vstack(
-            rx.heading(
-                "New Message",
-                font_size="25px",
-                font_weight="900",
-                color="#111",
+            rx.box(
+                width="46px",
+                height="5px",
+                background="#D1D5DB",
+                border_radius="999px",
+                margin="0 auto 12px auto",
             ),
-            rx.text("To: Breena Fain", font_size="13px", color="#3498DB"),
+            rx.hstack(
+                rx.heading(
+                    "New Message",
+                    font_size="24px",
+                    font_weight="900",
+                    color="#111",
+                ),
+                rx.spacer(),
+                rx.box(
+                    rx.text("↑", color="white", font_size="16px", font_weight="900"),
+                    width="28px",
+                    height="28px",
+                    background="#149CE3",
+                    border_radius="50%",
+                    display="flex",
+                    align_items="center",
+                    justify_content="center",
+                ),
+                width="100%",
+            ),
+            rx.text("To: Breena Fain", font_size="12px", color="#149CE3"),
+            rx.text(
+                "Cc/Bcc, From: gabe@plainsightventures.co",
+                font_size="11px",
+                color="#A0A0A0",
+            ),
             rx.text(
                 "Subject: Outbound Conference Connect",
-                font_size="13px",
-                color="#888",
+                font_size="11px",
+                color="#A0A0A0",
             ),
             rx.box(height="1px", background="#E5E7EB", width="100%"),
-            rx.text("Hey Breena,", font_size="15px", color="#111", width="100%"),
+            rx.text(
+                "Hey Breena,",
+                font_size="14px",
+                color="#111",
+                width="100%",
+                margin_top="10px",
+            ),
             rx.text(
                 "Great connecting with you today at the Outbound Conference. "
-                "Let’s set up a meeting soon.",
-                font_size="15px",
+                "Let’s set up a meeting: gabe.meeting",
+                font_size="14px",
                 color="#333",
-                line_height="1.5",
+                line_height="1.45",
                 width="100%",
             ),
             rx.text(
                 "Best,\nGabe Caldwell",
-                font_size="15px",
+                font_size="14px",
                 color="#111",
                 white_space="pre-line",
                 width="100%",
             ),
             keyboard(),
-            spacing="3",
+            spacing="2",
             align="start",
             width="100%",
         ),
-        width=["270px", "310px"],
-        height=["470px", "540px"],
+        width=["285px", "330px"],
+        height=["500px", "570px"],
         background="#F8FAFC",
-        border="14px solid #1E293B",
+        border="14px solid #1D2733",
         border_radius="42px",
-        padding="28px",
+        padding="26px",
         transform="rotate(8deg)",
-        box_shadow="0 20px 35px rgba(0,0,0,0.23)",
+        box_shadow="0 24px 35px rgba(0,0,0,0.25)",
+        margin_left=["0px", "-35px"],
+        margin_top=["-20px", "35px"],
+        position="relative",
+        z_index="3",
     )
 
 
@@ -200,8 +353,8 @@ def phones_section() -> rx.Component:
         justify="center",
         align="center",
         wrap="wrap",
-        gap="20px",
-        margin_top="70px",
+        gap="0px",
+        margin_top="85px",
         position="relative",
         z_index="2",
     )
@@ -209,29 +362,32 @@ def phones_section() -> rx.Component:
 
 def hero() -> rx.Component:
     return rx.box(
-        blob("#FFC857", top="-30px", left="-50px", rotate="-25deg"),
-        blob("#FF7A5C", top="120px", right="-40px", rotate="12deg"),
-        blob("#00BFA6", top="410px", left="70px", rotate="-20deg"),
-        blob("#8375FF", top="560px", right="120px", rotate="-12deg"),
+        squiggle("#FFC857", top="-70px", left="-35px", rotate="-28deg", scale="1.08"),
+        squiggle("#FF7A5C", top="110px", right="-85px", rotate="8deg", scale="0.95"),
+        squiggle("#00BFA6", top="420px", left="70px", rotate="-20deg", scale="0.96"),
+        squiggle("#8375FF", top="590px", right="105px", rotate="-10deg", scale="0.75"),
+        squiggle("#0B9BD3", bottom="-40px", left="-85px", rotate="-18deg", scale="0.92"),
         rx.vstack(
             rx.heading(
-                "Don’t make connecting awkward",
-                font_size=["44px", "60px", "74px"],
+                "Don’t make\nconnecting\nawkward",
+                font_size=["48px", "64px", "76px"],
                 line_height="0.95",
                 text_align="center",
                 font_weight="900",
                 color="#111111",
+                white_space="pre-line",
                 max_width="620px",
+                letter_spacing="-3px",
             ),
             rx.text(
-                "No more fumbling for business cards or searching for lost "
-                "contacts after an event. Jive makes it easy to exchange info "
-                "and keep the conversation going straight from your inbox.",
-                font_size="18px",
+                "No more fumbling for business cards or searching for lost contacts after an event. "
+                "Jive makes it easy to exchange info and keep the conversation going straight from your inbox.",
+                font_size="17px",
                 color="#666666",
                 text_align="center",
-                max_width="650px",
-                line_height="1.5",
+                max_width="620px",
+                line_height="1.55",
+                margin_top="8px",
             ),
             rx.link(
                 rx.button(
@@ -239,84 +395,85 @@ def hero() -> rx.Component:
                     background="#111111",
                     color="white",
                     border_radius="999px",
-                    padding="18px 42px",
+                    padding="18px 44px",
                     font_size="16px",
-                    font_weight="800",
+                    font_weight="900",
                     cursor="pointer",
-                    margin_top="18px",
+                    margin_top="20px",
+                    _hover={"background": "#333333"},
                 ),
                 href=REFERENCE_URL,
                 is_external=True,
             ),
             phones_section(),
-            spacing="5",
+            spacing="4",
             align="center",
-            padding_top="85px",
+            padding_top="75px",
             padding_x="20px",
             position="relative",
             z_index="2",
         ),
         position="relative",
         overflow="hidden",
-        min_height="1080px",
+        min_height="1180px",
         background="white",
+    )
+
+
+def step_icon(number: str, color: str) -> rx.Component:
+    return rx.box(
+        rx.text(number, color="white", font_weight="900", font_size="22px"),
+        width="46px",
+        height="38px",
+        background=color,
+        border_radius="45% 55% 55% 45%",
+        display="flex",
+        align_items="center",
+        justify_content="center",
+        transform="rotate(-14deg)",
+        margin_bottom="14px",
     )
 
 
 def step_card(number: str, title: str, description: str, color: str) -> rx.Component:
     return rx.vstack(
-        rx.box(
-            rx.text(
-                number,
-                color="white",
-                font_weight="900",
-                font_size="22px",
-            ),
-            width="48px",
-            height="48px",
-            background=color,
-            border_radius="16px",
-            display="flex",
-            align_items="center",
-            justify_content="center",
-            transform="rotate(-12deg)",
-            margin_bottom="10px",
-        ),
+        step_icon(number, color),
         rx.heading(
             title,
-            font_size="22px",
+            font_size="21px",
             font_weight="900",
             color="#111",
             text_align="center",
         ),
         rx.text(
             description,
-            font_size="16px",
+            font_size="15px",
             color="#666",
             text_align="center",
-            line_height="1.5",
-            max_width="310px",
+            line_height="1.55",
+            max_width="300px",
         ),
         align="center",
-        spacing="3",
+        spacing="2",
     )
 
 
 def how_it_works() -> rx.Component:
     return rx.box(
-        blob("#0B9BD3", top="60px", left="-60px", rotate="-18deg"),
-        blob("#73D3E3", top="190px", right="-50px", rotate="18deg"),
+        squiggle("#73D3E3", top="70px", right="-70px", rotate="15deg", scale="0.88"),
+        squiggle("#FF7A5C", bottom="-40px", left="-90px", rotate="-25deg", scale="0.98"),
         rx.vstack(
             rx.heading(
                 "Here’s how it works",
-                font_size="36px",
+                font_size="34px",
                 font_weight="900",
                 color="#111",
                 text_align="center",
+                letter_spacing="-1px",
             ),
             rx.text(
                 "More jiving, less shocking.",
-                font_size="17px",
+                font_size="16px",
                 color="#777",
                 text_align="center",
             ),
@@ -324,29 +481,26 @@ def how_it_works() -> rx.Component:
                 step_card(
                     "1",
                     "Scan the QR code",
-                    "When it’s time to swap info, have your new contact scan "
-                    "your QR code with their phone camera.",
+                    "When it’s time to swap info, have your new contact scan your QR code with their phone camera.",
                     "#FFC857",
                 ),
                 step_card(
                     "2",
                     "Send a message",
-                    "Your QR code is linked to a custom message you’ve created. "
-                    "All they have to do is hit send.",
+                    "Your QR code is linked to a custom message you’ve created. All they have to do is hit Send.",
                     "#00BFA6",
                 ),
                 step_card(
                     "3",
                     "Follow-up from your inbox",
-                    "At the end of the event, you can quickly scan your inbox "
-                    "and reply to everyone you met.",
+                    "At the end of the event, you can quickly scan your inbox and reply to everyone you met.",
                     "#8375FF",
                 ),
                 columns="3",
-                spacing="8",
+                spacing="9",
                 width="100%",
                 max_width="1080px",
-                margin_top="60px",
+                margin_top="58px",
             ),
             rx.link(
                 rx.button(
@@ -354,18 +508,19 @@ def how_it_works() -> rx.Component:
                     background="#111111",
                     color="white",
                     border_radius="999px",
-                    padding="18px 42px",
+                    padding="18px 44px",
                     font_size="16px",
-                    font_weight="800",
+                    font_weight="900",
                     cursor="pointer",
                     margin_top="48px",
+                    _hover={"background": "#333333"},
                 ),
                 href=REFERENCE_URL,
                 is_external=True,
             ),
-            spacing="4",
+            spacing="3",
             align="center",
-            padding_y="130px",
+            padding_y="120px",
             padding_x="20px",
             position="relative",
             z_index="2",
@@ -378,61 +533,70 @@ def how_it_works() -> rx.Component:
 
 
 def footer() -> rx.Component:
-    return rx.vstack(
-        rx.text(
-            "jive",
-            font_size="36px",
-            font_weight="900",
-            color="#111",
-            letter_spacing="-2px",
-        ),
-        rx.text(
-            "Get connected and start jiving.",
-            font_size="15px",
-            color="#777",
-            text_align="center",
-        ),
-        rx.hstack(
-            rx.link(
-                "About",
-                href=REFERENCE_URL,
-                is_external=True,
+    return rx.box(
+        squiggle("#00BFA6", bottom="-120px", right="-55px", rotate="-16deg", scale="1.02"),
+        rx.vstack(
+            rx.text(
+                "jive",
+                font_size="38px",
+                font_weight="900",
                 color="#111",
-                text_decoration="none",
+                letter_spacing="-3px",
+                font_style="italic",
             ),
-            rx.link(
-                "Privacy",
-                href=REFERENCE_URL,
-                is_external=True,
-                color="#111",
-                text_decoration="none",
+            rx.text(
+                "Get connected and start jiving.",
+                font_size="15px",
+                color="#777",
+                text_align="center",
             ),
-            rx.link(
-                "Terms",
-                href=REFERENCE_URL,
-                is_external=True,
-                color="#111",
-                text_decoration="none",
+            rx.hstack(
+                rx.link(
+                    "About",
+                    href=REFERENCE_URL,
+                    is_external=True,
+                    color="#111",
+                    text_decoration="none",
+                ),
+                rx.link(
+                    "Privacy",
+                    href=REFERENCE_URL,
+                    is_external=True,
+                    color="#111",
+                    text_decoration="none",
+                ),
+                rx.link(
+                    "Terms",
+                    href=REFERENCE_URL,
+                    is_external=True,
+                    color="#111",
+                    text_decoration="none",
+                ),
+                rx.link(
+                    "Contact",
+                    href=REFERENCE_URL,
+                    is_external=True,
+                    color="#111",
+                    text_decoration="none",
+                ),
+                spacing="6",
+                margin_top="22px",
             ),
-            rx.link(
-                "Contact",
-                href=REFERENCE_URL,
-                is_external=True,
-                color="#111",
-                text_decoration="none",
+            rx.text(
+                "© 2026 Jive by Plain Sight Ventures",
+                font_size="13px",
+                color="#999",
+                text_align="center",
+                margin_top="12px",
             ),
-            spacing="6",
-            margin_top="20px",
+            spacing="4",
+            align="center",
+            padding_y="90px",
+            position="relative",
+            z_index="2",
         ),
-        rx.text(
-            "© 2026 Jive by Plain Sight Ventures",
-            font_size="13px",
-            color="#999",
-            text_align="center",
-        ),
-        spacing="4",
-        align="center",
-        padding_y="90px",
+        position="relative",
+        overflow="hidden",
         background="white",
     )
 
