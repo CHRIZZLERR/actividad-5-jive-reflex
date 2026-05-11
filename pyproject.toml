@@ -1,0 +1,9 @@
+[project]
+name = "actividad5-desarrolloweb-reflex"
+version = "0.1.0"
+description = "Landing page de Jive replicada con Reflex para la Actividad 5 de Desarrollo Web."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "reflex>=0.9.2",
+]
